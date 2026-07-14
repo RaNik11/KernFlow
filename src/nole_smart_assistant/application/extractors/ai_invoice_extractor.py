@@ -1,0 +1,2 @@
+from nole_smart_assistant.domain.models.extracted_text import ExtractedText
+from nole_smart_assistant.domain.models.invoice_draft import InvoiceDraft

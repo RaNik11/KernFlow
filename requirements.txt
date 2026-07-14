@@ -1,0 +1,3 @@
+pdfplumber
+python-dotenv
+pytest

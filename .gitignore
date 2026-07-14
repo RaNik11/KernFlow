@@ -1,0 +1,43 @@
+# Virtual environment
+.venv/
+venv/
+
+# Environment variables and secrets
+.env
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Pytest cache
+.pytest_cache/
+
+# Type checker and linter caches
+.mypy_cache/
+.ruff_cache/
+
+# Coverage
+.coverage
+htmlcov/
+
+# IDE
+.idea/
+
+# Application logs
+logs/*.log
+
+# Runtime documents
+data/input/*
+data/output/*
+data/processed/*
+data/failed/*
+
+# Keep empty data directories in Git
+!data/input/.gitkeep
+!data/output/.gitkeep
+!data/processed/.gitkeep
+!data/failed/.gitkeep
+
+# Operating system
+.DS_Store
+Thumbs.db
