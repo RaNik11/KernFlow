@@ -13,6 +13,12 @@ from nole_smart_assistant.infrastructure.pdf.pdf_reader import PdfReader
 from nole_smart_assistant.application.validators.invoice_draft_validator import (
     InvoiceDraftValidator,
 )
+from nole_smart_assistant.application.extractors.ai_invoice_extractor import (
+    AiInvoiceExtractor,
+)
+from nole_smart_assistant.infrastructure.ai.mock_ai_client import (
+    MockAiClient,
+)
 
 def main() -> None:
     scanner = InboxScanner(settings.document_inbox_path)
@@ -42,6 +48,16 @@ def main() -> None:
 
         draft = extractor.extract_draft(extracted_text)
         validation_result = validator.validate(draft)
+        #if validation_result.requires_review():
+        #    ai_extractor = AiInvoiceExtractor(
+        #         MockAiClient(),
+        #    )
+
+        #   draft = ai_extractor.extract_draft(
+        #        extracted_text,
+        #    )
+
+        #    validation_result = validator.validate(draft)
 
 
 

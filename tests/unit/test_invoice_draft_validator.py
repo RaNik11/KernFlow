@@ -15,6 +15,7 @@ def test_valid_invoice_draft() -> None:
 
     draft = InvoiceDraft(
         pdf_path=Path("invoice.pdf"),
+        description="Starkstromkabel,Steuerleitung",
         document_number="S5-5406341",
         document_date=date(2026, 5, 31),
         supplier="Helmut Kälberer GmbH",
@@ -22,7 +23,11 @@ def test_valid_invoice_draft() -> None:
     )
 
     assert validator.is_valid(draft) is True
-    assert validator.validate(draft) == []
+    result = validator.validate(draft)
+
+    assert result.is_valid()
+    assert result.missing_fields == []
+    assert result.invalid_fields == []
 
 
 @pytest.mark.parametrize(
@@ -49,7 +54,9 @@ def test_reject_invalid_invoice_number(
         amount=Decimal("100.00"),
     )
 
-    assert "document_number" in validator.validate(draft)
+    result = validator.validate(draft)
+
+    assert "document_number" in result.missing_fields or "document_number" in result.invalid_fields
 
 
 def test_reject_supplier_with_url() -> None:
@@ -66,4 +73,6 @@ def test_reject_supplier_with_url() -> None:
         amount=Decimal("31.61"),
     )
 
-    assert "supplier" in validator.validate(draft)
+    result = validator.validate(draft)
+
+    assert "supplier" in result.invalid_fields

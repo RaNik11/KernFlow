@@ -1,10 +1,12 @@
 import os
 from dataclasses import dataclass
 from pathlib import Path
+
 from dotenv import load_dotenv
 
 
 load_dotenv()
+
 
 @dataclass(frozen=True)
 class Settings:
@@ -12,6 +14,8 @@ class Settings:
     app_env: str
     log_level: str
     document_inbox_path: Path
+    openai_api_key: str | None
+
 
 def load_settings() -> Settings:
     return Settings(
@@ -33,6 +37,7 @@ def load_settings() -> Settings:
                 "data/input",
             )
         ),
+        openai_api_key=os.getenv("OPENAI_API_KEY"),
     )
 
 

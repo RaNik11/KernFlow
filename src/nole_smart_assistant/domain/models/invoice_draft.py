@@ -11,6 +11,7 @@ class InvoiceDraft:
     document_date: date | None = None
     supplier: str | None = None
     amount: Decimal | None = None
+    description: str | None = None
 
     def missing_fields(self) -> list[str]:
         missing: list[str] = []
@@ -27,8 +28,10 @@ class InvoiceDraft:
         if self.amount is None:
             missing.append("amount")
 
+        if not self.description:
+            missing.append("description")
+
         return missing
 
     def is_complete(self) -> bool:
         return not self.missing_fields()
-

@@ -1,3 +1,6 @@
 pdfplumber
 python-dotenv
 pytest
+pyside6
+pyside6
+PySide6

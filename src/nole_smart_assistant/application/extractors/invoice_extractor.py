@@ -129,6 +129,8 @@ class InvoiceExtractor:
             if line.strip()
         ]
 
+        candidates: list[str] = []
+
         for index, line in enumerate(lines):
             if "bitte bei zahlung angeben" not in line.lower():
                 continue
@@ -136,15 +138,37 @@ class InvoiceExtractor:
             nearby_lines = lines[index + 1:index + 4]
 
             for nearby_line in nearby_lines:
-                candidates = re.findall(
-                    r"\b[A-Z0-9][A-Z0-9/_\-\.]{3,}\b",
-                    nearby_line,
-                    flags=re.IGNORECASE,
-                )
 
-                for candidate in candidates:
+                # Existing invoice-like tokens
+                for candidate in re.findall(
+                        r"\b[A-Z0-9][A-Z0-9/_\-.]{3,}\b",
+                        nearby_line,
+                        flags=re.IGNORECASE,
+                ):
                     if self._is_valid_invoice_number(candidate):
-                        return candidate
+                        candidates.append(candidate)
+
+                # Numbers split by pdfplumber
+                for group in re.findall(
+                        r"(?:\d+\s+){4,}\d+",
+                        nearby_line,
+                ):
+                    digits = "".join(group.split())
+
+                    candidates.append(digits)
+
+                    if len(digits) % 2 == 0:
+                        candidates.append(digits[::2])
+
+        # Remove duplicates while preserving order
+        unique_candidates = list(dict.fromkeys(candidates))
+
+        # Prefer longer candidates.
+        unique_candidates.sort(key=len, reverse=True)
+
+        for candidate in unique_candidates:
+            if self._is_valid_invoice_number(candidate):
+                return candidate
 
         return None
 
@@ -155,15 +179,16 @@ class InvoiceExtractor:
         if len(value) < 4 or len(value) > 40:
             return False
 
-        # Rechnungsnummer may contain letters,
-        # but it must contain at least one digit.
+        # Invoice number must contain at least one digit.
         if re.search(r"\d", value) is None:
             return False
 
-        if re.fullmatch(
-                r"\d{1,2}\.\d{1,2}\.\d{2,4}",
-                value,
-        ):
+        # Reject dates.
+        if re.fullmatch(r"\d{1,2}\.\d{1,2}\.\d{2,4}", value):
+            return False
+
+        # Reject plain German postal codes.
+        if re.fullmatch(r"\d{5}", value):
             return False
 
         return True
