@@ -2,32 +2,46 @@ import json
 from datetime import date
 from decimal import Decimal, InvalidOperation
 from typing import Any
+import logging
 
 from nole_smart_assistant.domain.models.extracted_text import ExtractedText
 from nole_smart_assistant.domain.models.invoice_draft import InvoiceDraft
-from nole_smart_assistant.infrastructure.ai.ai_client import AiClient
 from nole_smart_assistant.domain.models.invoice_validation_result import (
     InvoiceValidationResult,
 )
+from nole_smart_assistant.infrastructure.ai.ai_client import AiClient
+from nole_smart_assistant.infrastructure.ai.ai_result_cache import (
+    AiResultCache,
+)
 
-
+logger = logging.getLogger(__name__)
 class AiInvoiceExtractor:
-    """Converts a structured AI JSON response into an InvoiceDraft."""
+    """Converts a structured AI response into an InvoiceDraft."""
+
+    def __init__(
+        self,
+        client: AiClient,
+        cache: AiResultCache | None = None,
+    ) -> None:
+        self._client = client
+        self._cache = cache
 
     def improve_draft(
-            self,
-            extracted_text: ExtractedText,
-            current_draft: InvoiceDraft,
-            validation_result: InvoiceValidationResult,
+        self,
+        extracted_text: ExtractedText,
+        current_draft: InvoiceDraft,
+        validation_result: InvoiceValidationResult,
     ) -> InvoiceDraft:
         """
         Recheck all invoice fields with AI.
 
-        When the user explicitly requests an AI review, every non-empty
-        AI value may replace the current rule-based value, even when the
-        current draft was previously considered valid.
+        Every non-empty AI value may replace the current rule-based
+        value, even when the current value was previously considered
+        valid.
         """
-        ai_draft = self.extract_draft(extracted_text)
+        ai_draft = self.extract_draft(
+            extracted_text,
+        )
 
         return InvoiceDraft(
             pdf_path=current_draft.pdf_path,
@@ -35,11 +49,6 @@ class AiInvoiceExtractor:
                 ai_draft.document_number
                 if ai_draft.document_number is not None
                 else current_draft.document_number
-            ),
-            description=(
-                ai_draft.description
-                if ai_draft.description is not None
-                else current_draft.description
             ),
             document_date=(
                 ai_draft.document_date
@@ -51,6 +60,11 @@ class AiInvoiceExtractor:
                 if ai_draft.supplier is not None
                 else current_draft.supplier
             ),
+            description=(
+                ai_draft.description
+                if ai_draft.description is not None
+                else current_draft.description
+            ),
             amount=(
                 ai_draft.amount
                 if ai_draft.amount is not None
@@ -58,26 +72,18 @@ class AiInvoiceExtractor:
             ),
         )
 
-    def __init__(self, client: AiClient) -> None:
-        self._client = client
-
     def extract_draft(
         self,
         extracted_text: ExtractedText,
     ) -> InvoiceDraft:
-        raw_result = self._client.extract_invoice(
-            extracted_text.text,
+        result = self._load_or_extract_result(
+            extracted_text,
         )
-
-        result = self._parse_result(raw_result)
 
         return InvoiceDraft(
             pdf_path=extracted_text.source_file,
             document_number=self._parse_optional_string(
                 result.get("document_number"),
-            ),
-            description=self._parse_optional_string(
-                result.get("description"),
             ),
             document_date=self._parse_date(
                 result.get("document_date"),
@@ -85,10 +91,50 @@ class AiInvoiceExtractor:
             supplier=self._parse_optional_string(
                 result.get("supplier"),
             ),
+            description=self._parse_optional_string(
+                result.get("description"),
+            ),
             amount=self._parse_amount(
                 result.get("amount"),
             ),
         )
+
+    def _load_or_extract_result(
+        self,
+        extracted_text: ExtractedText,
+    ) -> dict[str, Any]:
+        if self._cache is not None:
+            cached_result = self._cache.get(
+                extracted_text.source_file,
+            )
+
+            if cached_result is not None:
+                logger.info(
+                    "AI cache hit: %s",
+                    extracted_text.source_file.name,
+                )
+                return cached_result
+
+        raw_result = self._client.extract_invoice(
+            extracted_text.text,
+        )
+
+        result = self._parse_result(
+            raw_result,
+        )
+
+        if self._cache is not None:
+            self._cache.set(
+                extracted_text.source_file,
+                result,
+            )
+
+            logger.info(
+                "AI cache saved: %s",
+                extracted_text.source_file.name,
+            )
+
+        return result
 
     @staticmethod
     def _parse_result(
@@ -98,7 +144,9 @@ class AiInvoiceExtractor:
             return raw_result
 
         try:
-            parsed = json.loads(raw_result)
+            parsed = json.loads(
+                raw_result,
+            )
         except json.JSONDecodeError as error:
             raise ValueError(
                 "AI response is not valid JSON."
@@ -151,6 +199,9 @@ class AiInvoiceExtractor:
         )
 
         try:
-            return Decimal(normalized)
+            return Decimal(
+                normalized,
+            )
         except InvalidOperation:
             return None
+

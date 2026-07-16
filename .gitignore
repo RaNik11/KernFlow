@@ -48,3 +48,6 @@ build/
 dist/
 
 .vscode/
+
+# AI cache
+data/cache/
