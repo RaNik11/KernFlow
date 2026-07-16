@@ -12,6 +12,7 @@ from PySide6.QtWidgets import (
     QFrame,
     QHBoxLayout,
     QLabel,
+    QTabWidget,
     QLineEdit,
     QListWidget,
     QListWidgetItem,
@@ -110,6 +111,7 @@ class MainWindow(QMainWindow):
         self._ai_extractor = ai_extractor
         self._ai_thread: QThread | None = None
         self._ai_worker: AiWorker | None = None
+        self._ai_request_pdf_path: Path | None = None
 
         self._documents: list[Path] = []
         self._document_statuses: dict[Path, str] = {}
@@ -395,15 +397,82 @@ class MainWindow(QMainWindow):
         inbox_panel = QWidget()
         inbox_panel.setLayout(inbox_layout)
 
-        main_layout = QHBoxLayout()
-        main_layout.addWidget(inbox_panel, 1)
-        main_layout.addWidget(self._document_tabs, 3)
-        main_layout.addWidget(right_panel, 1)
+        invoice_layout = QHBoxLayout()
+        invoice_layout.addWidget(inbox_panel, 1)
+        invoice_layout.addWidget(self._document_tabs, 3)
+        invoice_layout.addWidget(right_panel, 1)
 
-        container = QWidget()
-        container.setLayout(main_layout)
+        invoice_page = QWidget()
+        invoice_page.setLayout(invoice_layout)
 
-        self.setCentralWidget(container)
+        def create_placeholder_page(
+                title: str,
+                message: str,
+        ) -> QWidget:
+            page = QWidget()
+            layout = QVBoxLayout(page)
+
+            layout.addStretch()
+
+            title_label = QLabel(title)
+            title_label.setStyleSheet(
+                "font-size: 28px; font-weight: bold;",
+            )
+
+            message_label = QLabel(message)
+            message_label.setStyleSheet(
+                "font-size: 16px;",
+            )
+
+            layout.addWidget(
+                title_label,
+                alignment=Qt.AlignmentFlag.AlignCenter,
+            )
+            layout.addSpacing(12)
+            layout.addWidget(
+                message_label,
+                alignment=Qt.AlignmentFlag.AlignCenter,
+            )
+
+            layout.addStretch()
+
+            return page
+
+        offers_page = create_placeholder_page(
+            "Angebote",
+            "Dieses Modul befindet sich im Aufbau.",
+        )
+
+        projects_page = create_placeholder_page(
+            "Projekte",
+            "Dieses Modul befindet sich im Aufbau.",
+        )
+
+        orders_page = create_placeholder_page(
+            "Aufträge",
+            "Dieses Modul befindet sich im Aufbau.",
+        )
+
+        module_tabs = QTabWidget()
+        module_tabs.setDocumentMode(True)
+        module_tabs.addTab(
+            invoice_page,
+            "Rechnungen",
+        )
+        module_tabs.addTab(
+            offers_page,
+            "Angebote",
+        )
+        module_tabs.addTab(
+            projects_page,
+            "Projekte",
+        )
+        module_tabs.addTab(
+            orders_page,
+            "Aufträge",
+        )
+
+        self.setCentralWidget(module_tabs)
 
     @staticmethod
     def _create_field_widget(
@@ -467,8 +536,8 @@ class MainWindow(QMainWindow):
         )
 
     def load_pdf(
-        self,
-        pdf_path: Path,
+            self,
+            pdf_path: Path,
     ) -> None:
         self._reset_document_state(
             close_pdf=False,
@@ -480,8 +549,10 @@ class MainWindow(QMainWindow):
 
         if pdf_error != QPdfDocument.Error.None_:
             self._show_error_status(
-                f"Die PDF-Datei konnte nicht geöffnet werden:\n"
-                f"{pdf_path.name}",
+                (
+                    "Die PDF-Datei konnte nicht geöffnet werden:\n"
+                    f"{pdf_path.name}"
+                ),
             )
             return
 
@@ -511,10 +582,13 @@ class MainWindow(QMainWindow):
                 "document_number": "Regeln",
                 "document_date": "Regeln",
                 "supplier": "Regeln",
+                "description": "—",
                 "amount": "Regeln",
             }
 
-            self._fill_invoice_fields(draft)
+            self._fill_invoice_fields(
+                draft,
+            )
             self._refresh_source_labels()
             self._apply_validation_state(
                 validation_result,
@@ -539,14 +613,16 @@ class MainWindow(QMainWindow):
             self._skip_button.setEnabled(True)
 
             self._try_ai_button.setEnabled(
-                validation_result.requires_review()
-                and self._ai_extractor is not None,
-            )
-
-            self._try_ai_button.setEnabled(
                 self._ai_extractor is not None
                 and self._current_extracted_text is not None,
             )
+
+            if (
+                    validation_result.requires_review()
+                    and self._ai_extractor is not None
+                    and self._ai_thread is None
+            ):
+                self._start_ai()
 
         except Exception as error:
             self._show_error_status(
@@ -749,7 +825,7 @@ class MainWindow(QMainWindow):
             + self._field_sources["amount"],
         )
 
-    def _try_ai(self) -> None:
+    def _start_ai(self) -> None:
         if (
                 self._ai_extractor is None
                 or self._current_extracted_text is None
@@ -770,7 +846,13 @@ class MainWindow(QMainWindow):
         if self._ai_thread is not None:
             return
 
+        self._ai_request_pdf_path = self._current_pdf_path
         self._try_ai_button.setEnabled(False)
+        self._previous_button.setEnabled(False)
+        self._next_button.setEnabled(False)
+        self._document_list.setEnabled(False)
+        self._inbox_search.setEnabled(False)
+        self._skip_button.setEnabled(False)
         self._ai_status_label.setText(
             "KI: Dokument wird analysiert...",
         )
@@ -813,10 +895,22 @@ class MainWindow(QMainWindow):
 
         self._ai_thread.start()
 
+    def _try_ai(self) -> None:
+        self._start_ai()
+
     def _on_ai_finished(
             self,
             improved_draft: InvoiceDraft,
     ) -> None:
+        if (
+                self._ai_request_pdf_path is None
+                or self._current_pdf_path != self._ai_request_pdf_path
+        ):
+            self._ai_status_label.setText(
+                "KI: Ergebnis verworfen – Dokument wurde gewechselt",
+            )
+            return
+
         if self._current_draft is None:
             return
 
@@ -838,7 +932,9 @@ class MainWindow(QMainWindow):
         self._fill_invoice_fields(
             improved_draft,
         )
+
         self._refresh_source_labels()
+
         self._apply_validation_state(
             improved_validation,
         )
@@ -848,6 +944,7 @@ class MainWindow(QMainWindow):
                 self._current_pdf_path,
                 improved_validation,
             )
+
             self._update_inbox_status(
                 self._current_pdf_path,
                 improved_validation,
@@ -880,10 +977,17 @@ class MainWindow(QMainWindow):
 
         self._ai_worker = None
         self._ai_thread = None
+        self._ai_request_pdf_path = None
+
+        self._previous_button.setEnabled(True)
+        self._next_button.setEnabled(True)
+        self._document_list.setEnabled(True)
+        self._inbox_search.setEnabled(True)
+        self._skip_button.setEnabled(True)
 
         self._try_ai_button.setEnabled(
             self._ai_extractor is not None
-            and self._current_extracted_text is not None,
+            and self._current_extracted_text is not None
         )
 
     @staticmethod

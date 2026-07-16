@@ -1,32 +1,378 @@
+/* =========================================================
+   NOLE Smart Assistant
+   Light Theme
+   ========================================================= */
+
+/* =======================
+   Global
+   ======================= */
+
 QMainWindow {
-    background-color: #f4f4f4;
+    background: #f4f7fb;
 }
 
 QWidget {
-    background-color: #f4f4f4;
-    color: #202020;
+    background: #f4f7fb;
+    color: #1f2a44;
+    font-family: "Segoe UI";
+    font-size: 10pt;
 }
 
-QLineEdit {
-    background-color: white;
-    color: black;
-    border: 1px solid #bfbfbf;
-    border-radius: 6px;
-    padding: 6px;
-}
-
-QPushButton {
-    background-color: #e5e5e5;
-    color: black;
-    border: 1px solid #bfbfbf;
-    border-radius: 6px;
-    padding: 8px;
-}
-
-QPushButton:hover {
-    background-color: #d9d9d9;
-}
+/* =======================
+   Labels
+   ======================= */
 
 QLabel {
-    color: #202020;
+    background: transparent;
+    color: #1f2a44;
+}
+
+QLabel#brandTitle {
+    color: #18FF00;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+QLabel#brandSubtitle {
+    color: #7d869d;
+}
+
+/* =======================
+   Inputs
+   ======================= */
+
+QLineEdit,
+QTextEdit,
+QPlainTextEdit {
+
+    background:white;
+
+    color:#1f2a44;
+
+    border:1px solid #d6dce8;
+
+    border-radius:8px;
+
+    padding:7px;
+
+}
+
+QLineEdit:hover,
+QTextEdit:hover,
+QPlainTextEdit:hover{
+
+    border:1px solid #9bb5ff;
+
+}
+
+QLineEdit:focus,
+QTextEdit:focus,
+QPlainTextEdit:focus{
+
+    border:2px solid #18FF00;
+
+}
+
+/* =======================
+   Buttons
+   ======================= */
+
+QPushButton{
+
+    background:white;
+
+    color:#1f2a44;
+
+    border:1px solid #d6dce8;
+
+    border-radius:9px;
+
+    padding:9px 14px;
+
+    font-weight:600;
+
+}
+
+QPushButton:hover{
+
+    background:#edf3ff;
+
+}
+
+QPushButton:pressed{
+
+    background:#18FF00;
+
+    color:#1f2a44;
+
+}
+
+QPushButton:disabled{
+
+    background:#ececec;
+
+    color:#9b9b9b;
+
+}
+
+/* =======================
+   Tabs
+   ======================= */
+
+QTabWidget::pane{
+
+    background:#f4f7fb;
+
+    border:1px solid #d6dce8;
+
+}
+
+QTabBar::tab{
+
+    background:white;
+
+    color:#1f2a44;
+
+    border:1px solid #d6dce8;
+
+    border-top-left-radius:9px;
+
+    border-top-right-radius:9px;
+
+    padding:11px 24px;
+
+    min-width:120px;
+
+    margin-right:5px;
+
+}
+
+QTabBar::tab:hover{
+
+    background:#edf3ff;
+
+}
+
+QTabBar::tab:selected{
+
+    background:#18FF00;
+
+    color:#1f2a44;
+
+    font-weight:bold;
+
+}
+
+QTabBar::tab:!selected{
+
+    margin-top:4px;
+
+}
+
+/* =======================
+   Lists
+   ======================= */
+
+QListWidget{
+
+    background:white;
+
+    border:1px solid #d6dce8;
+
+    border-radius:10px;
+
+}
+
+QListWidget::item{
+
+    padding:8px;
+
+    border-radius:6px;
+
+}
+
+QListWidget::item:hover{
+
+    background:#edf3ff;
+
+}
+
+QListWidget::item:selected{
+
+    background:#18FF00;
+
+    color:#1f2a44;
+
+    font-weight:bold;
+
+}
+
+/* =======================
+   Frames
+   ======================= */
+
+QFrame{
+
+    background:white;
+
+    border:1px solid #d6dce8;
+
+    border-radius:11px;
+
+}
+
+QFrame#brandLine{
+
+    background:#18FF00;
+
+    border:none;
+
+}
+
+/* =======================
+   Scrollbars
+   ======================= */
+
+QScrollBar:vertical{
+
+    background:#f4f7fb;
+
+    width:12px;
+
+}
+
+QScrollBar::handle:vertical{
+
+    background:#b8c3d9;
+
+    border-radius:6px;
+
+}
+
+QScrollBar::handle:vertical:hover{
+
+    background:#18FF00;
+
+}
+
+QScrollBar::add-line:vertical,
+QScrollBar::sub-line:vertical{
+
+    height:0;
+
+}
+
+QScrollBar:horizontal{
+
+    background:#f4f7fb;
+
+    height:12px;
+
+}
+
+QScrollBar::handle:horizontal{
+
+    background:#b8c3d9;
+
+    border-radius:6px;
+
+}
+
+QScrollBar::handle:horizontal:hover{
+
+    background:#18FF00;
+
+}
+
+QScrollBar::add-line:horizontal,
+QScrollBar::sub-line:horizontal{
+
+    width:0;
+
+}
+
+/* =======================
+   Tooltip
+   ======================= */
+
+QToolTip{
+
+    background:white;
+
+    color:#1f2a44;
+
+    border:1px solid #18FF00;
+
+}
+
+/* =======================
+   Tables
+   ======================= */
+
+QTableWidget,
+QTableView{
+
+    background:white;
+
+    alternate-background-color:#f7f9fc;
+
+    border:1px solid #d6dce8;
+
+    border-radius:10px;
+
+    gridline-color:#e2e7f2;
+
+}
+
+QHeaderView::section{
+
+    background:#edf3ff;
+
+    color:#1f2a44;
+
+    border:none;
+
+    border-bottom:1px solid #d6dce8;
+
+    padding:7px;
+
+    font-weight:bold;
+
+}
+
+QTableWidget::item:selected,
+QTableView::item:selected{
+
+    background:#18FF00;
+
+    color:#1f2a44;
+
+}
+
+/* =======================
+   Validation
+   ======================= */
+
+QLineEdit[validationState="valid"]{
+
+    border:2px solid #22c55e;
+
+    background:#f0fff4;
+
+}
+
+QLineEdit[validationState="review"]{
+
+    border:2px solid #eab308;
+
+    background:#fffbea;
+
+}
+
+QLineEdit[validationState="missing"]{
+
+    border:2px solid #ef4444;
+
+    background:#fff1f2;
+
 }

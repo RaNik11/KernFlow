@@ -41,3 +41,10 @@ data/failed/*
 # Operating system
 .DS_Store
 Thumbs.db
+
+# Build artifacts
+*.egg-info/
+build/
+dist/
+
+.vscode/
