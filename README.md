@@ -1,4 +1,4 @@
-# NOLE Smart Assistant
+# KernFlow
 
 Modern AI-assisted invoice processing for Taifun ERP.
 
