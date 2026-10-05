@@ -1,3 +1,12 @@
 [tool.pytest.ini_options]
 pythonpath = ["src"]
 testpaths = ["tests"]
+addopts = [
+    "--log-disable=pdfminer.pdffont",
+]
+markers = [
+    "integration: integration tests",
+    "manual: tests requiring manual interaction",
+    "taifun: tests using the real TAIFUN application",
+    "real_data: tests using real project files",
+]

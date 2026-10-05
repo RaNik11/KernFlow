@@ -12,33 +12,43 @@ class PdfReadError(Exception):
 class PdfReader:
     """Extracts text from text-based PDF documents."""
 
-    def read(self, pdf_path: Path) -> ExtractedText:
-        self._validate_path(pdf_path)
+    def read(
+        self,
+        pdf_path: Path,
+    ) -> ExtractedText:
+        self._validate_path(
+            pdf_path,
+        )
 
         try:
-            with pdfplumber.open(pdf_path) as pdf:
-                pages_text = [
+            with pdfplumber.open(
+                pdf_path,
+            ) as pdf:
+                pages_text = tuple(
                     page.extract_text() or ""
                     for page in pdf.pages
-                ]
-
-                page_count = len(pdf.pages)
+                )
 
         except Exception as exc:
             raise PdfReadError(
                 f"Failed to read PDF document: {pdf_path}"
             ) from exc
 
-        text = "\n\n".join(pages_text).strip()
+        text = "\n\n".join(
+            pages_text,
+        ).strip()
 
         return ExtractedText(
             text=text,
-            page_count=page_count,
+            page_count=len(pages_text),
             source_file=pdf_path,
+            pages=pages_text,
         )
 
     @staticmethod
-    def _validate_path(pdf_path: Path) -> None:
+    def _validate_path(
+        pdf_path: Path,
+    ) -> None:
         if not pdf_path.exists():
             raise FileNotFoundError(
                 f"PDF document does not exist: {pdf_path}"

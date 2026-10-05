@@ -1,0 +1,450 @@
+{
+  "aldi": {
+    "short_name": "Aldi",
+    "taifun_search": "Aldi",
+    "aliases": [
+      "Aldi",
+      "ALDI"
+    ]
+  },
+
+  "amazon": {
+    "short_name": "Amazon",
+    "taifun_search": "Amazon",
+    "aliases": [
+      "Amazon",
+      "Amazon Business",
+      "Amazon Business EU S.à r.l."
+    ]
+  },
+
+  "ar_oma": {
+    "short_name": "Ar-oma",
+    "taifun_search": "Ar-oma",
+    "aliases": [
+      "Ar-oma",
+      "Ar oma"
+    ]
+  },
+
+  "ascendit": {
+    "short_name": "Ascendit",
+    "taifun_search": "Ascendit",
+    "aliases": [
+      "Ascendit"
+    ]
+  },
+
+  "b2_mobility": {
+    "short_name": "B2 Mobility",
+    "taifun_search": "B2 Mobility",
+    "aliases": [
+      "B2 Mobility",
+      "B2Mobility",
+      "B2 Mobility GmbH"
+    ]
+  },
+
+  "bannerkoenig": {
+    "short_name": "Bannerkönig",
+    "taifun_search": "Bannerkönig",
+    "aliases": [
+      "Bannerkönig",
+      "Bannerkoenig"
+    ]
+  },
+
+  "benz": {
+    "short_name": "Benz",
+    "taifun_search": "Benz",
+    "aliases": [
+      "Benz"
+    ]
+  },
+
+  "boettcher": {
+    "short_name": "Böttcher",
+    "taifun_search": "Böttcher",
+    "aliases": [
+      "Böttcher",
+      "Boettcher"
+    ]
+  },
+
+  "bueroshop24": {
+    "short_name": "Büroshop24",
+    "taifun_search": "Büroshop24",
+    "aliases": [
+      "Büroshop24",
+      "Bueroshop24",
+      "Büroshop 24"
+    ]
+  },
+
+  "camfil": {
+    "short_name": "Camfil",
+    "taifun_search": "Camfil",
+    "aliases": [
+      "Camfil"
+    ]
+  },
+
+  "canva": {
+    "short_name": "Canva",
+    "taifun_search": "Canva",
+    "aliases": [
+      "Canva"
+    ]
+  },
+
+  "daikin": {
+    "short_name": "Daikin",
+    "taifun_search": "Daikin",
+    "aliases": [
+      "Daikin",
+      "DAIKIN"
+    ]
+  },
+
+  "dflw": {
+    "short_name": "DFLW",
+    "taifun_search": "DFLW",
+    "aliases": [
+      "DFLW"
+    ]
+  },
+
+  "digital_charging_solutions": {
+    "short_name": "Digital Charging",
+    "taifun_search": "Digital Charging",
+    "aliases": [
+      "Digital Charging",
+      "Digital Charging Solutions"
+    ]
+  },
+
+  "domatec": {
+    "short_name": "Domatec",
+    "taifun_search": "Domatec",
+    "aliases": [
+      "Domatec"
+    ]
+  },
+
+  "dtad": {
+    "short_name": "DTAD",
+    "taifun_search": "DTAD",
+    "aliases": [
+      "DTAD"
+    ]
+  },
+
+  "edeka": {
+    "short_name": "Edeka",
+    "taifun_search": "Edeka",
+    "aliases": [
+      "Edeka",
+      "EDEKA"
+    ]
+  },
+
+  "enbw": {
+    "short_name": "EnBW",
+    "taifun_search": "EnBW",
+    "aliases": [
+      "EnBW",
+      "ENBW"
+    ]
+  },
+
+  "flyeralarm": {
+    "short_name": "Flyeralarm",
+    "taifun_search": "Flyeralarm",
+    "aliases": [
+      "Flyeralarm",
+      "FLYERALARM"
+    ]
+  },
+
+  "freenet": {
+    "short_name": "Freenet",
+    "taifun_search": "Freenet",
+    "aliases": [
+      "Freenet",
+      "freenet"
+    ]
+  },
+
+  "frigotechnik": {
+    "short_name": "Frigotechnik",
+    "taifun_search": "Frigotechnik",
+    "aliases": [
+      "Frigotechnik",
+      "Frigotechnik Handels-GmbH",
+      "Frigotechnik Handels GmbH"
+    ]
+  },
+
+  "funk": {
+    "short_name": "Funk",
+    "taifun_search": "Funk",
+    "aliases": [
+      "Funk"
+    ]
+  },
+
+  "general_hvac": {
+    "short_name": "GeneralHVAC",
+    "taifun_search": "GeneralHVAC",
+    "aliases": [
+      "GeneralHVAC",
+      "General HVAC"
+    ]
+  },
+
+  "google": {
+    "short_name": "Google",
+    "taifun_search": "Google",
+    "aliases": [
+      "Google"
+    ]
+  },
+
+  "hallopetra": {
+    "short_name": "HalloPetra",
+    "taifun_search": "HalloPetra",
+    "aliases": [
+      "HalloPetra",
+      "HalloPetraGmbH",
+      "HalloPetra GmbH"
+    ]
+  },
+
+  "hornbach": {
+    "short_name": "Hornbach",
+    "taifun_search": "Hornbach",
+    "aliases": [
+      "Hornbach",
+      "Hornbach Card",
+      "HORNBACH"
+    ]
+  },
+
+  "kaelberer": {
+    "short_name": "Kälberer",
+    "taifun_search": "Kälberer",
+    "aliases": [
+      "Kälberer",
+      "Kaelberer"
+    ]
+  },
+
+  "kaufland": {
+    "short_name": "Kaufland",
+    "taifun_search": "Kaufland",
+    "aliases": [
+      "Kaufland"
+    ]
+  },
+
+  "kemmler": {
+    "short_name": "Kemmler",
+    "taifun_search": "Kemmler",
+    "aliases": [
+      "Kemmler"
+    ]
+  },
+
+  "kleinanzeigen": {
+    "short_name": "Kleinanzeigen",
+    "taifun_search": "Kleinanzeigen",
+    "aliases": [
+      "Kleinanzeigen"
+    ]
+  },
+
+  "muenzinger": {
+    "short_name": "Münzinger",
+    "taifun_search": "Münzinger",
+    "aliases": [
+      "Münzinger",
+      "Muenzinger",
+      "Münzinger + Frieser",
+      "Münzinger + Frieser Holding GmbH"
+    ]
+  },
+
+  "penka": {
+    "short_name": "Penka",
+    "taifun_search": "Penka",
+    "aliases": [
+      "Penka",
+      "Penka GmbH"
+    ]
+  },
+
+  "pfeiffer_und_may": {
+    "short_name": "PuM",
+    "taifun_search": "Pfeiffer",
+    "aliases": [
+      "PuM",
+      "PUM",
+      "Pfeiffer & May",
+      "Pfeiffer und May",
+      "Pfeiffer + May",
+      "Pfeiffer und May GmbH",
+      "Pfeiffer und May GmbH & Co. KG"
+    ]
+  },
+
+  "r_v": {
+    "short_name": "R+V",
+    "taifun_search": "R+V",
+    "aliases": [
+      "R+V",
+      "R&V",
+      "R + V",
+      "R & V"
+    ]
+  },
+
+  "reifenservice_eislingen": {
+    "short_name": "Reifenservice Eislingen",
+    "taifun_search": "Reifenservice Eislingen",
+    "aliases": [
+      "Reifenservice Eislingen"
+    ]
+  },
+
+  "reisser": {
+    "short_name": "Reisser",
+    "taifun_search": "Reisser",
+    "aliases": [
+      "Reisser"
+    ]
+  },
+
+  "riecker_partner": {
+    "short_name": "Riecker&Partner",
+    "taifun_search": "Riecker",
+    "aliases": [
+      "Riecker&Partner",
+      "Riecker & Partner",
+      "Riecker+Partner",
+      "Riecker + Partner",
+      "Rieker&Partner",
+      "Rieker & Partner"
+    ]
+  },
+
+  "schwarm_digital": {
+    "short_name": "Schwarm Digital",
+    "taifun_search": "Schwarm Digital",
+    "aliases": [
+      "Schwarm Digital"
+    ]
+  },
+
+  "sonepar": {
+    "short_name": "Sonepar",
+    "taifun_search": "Sonepar",
+    "aliases": [
+      "Sonepar"
+    ]
+  },
+
+  "telekom": {
+    "short_name": "Telekom",
+    "taifun_search": "Telekom",
+    "aliases": [
+      "Telekom",
+      "Deutsche Telekom",
+      "Deutsche Telekom AG"
+    ]
+  },
+
+  "tesla": {
+    "short_name": "Tesla",
+    "taifun_search": "Tesla",
+    "aliases": [
+      "Tesla"
+    ]
+  },
+
+  "trane": {
+    "short_name": "Trane",
+    "taifun_search": "Trane",
+    "aliases": [
+      "Trane"
+    ]
+  },
+
+  "vistaprint": {
+    "short_name": "Vistaprint",
+    "taifun_search": "Vistaprint",
+    "aliases": [
+      "Vistaprint",
+      "VistaPrint"
+    ]
+  },
+
+  "webfleet": {
+    "short_name": "Webfleet",
+    "taifun_search": "Webfleet",
+    "aliases": [
+      "Webfleet",
+      "Webfleet Solutions"
+    ]
+  },
+
+  "weinmann_schanz": {
+    "short_name": "Weinmann&Schanz",
+    "taifun_search": "Weinmann",
+    "aliases": [
+      "Weinmann&Schanz",
+      "Weinmann & Schanz",
+      "Weinmann+Schanz",
+      "Weinmann + Schanz"
+    ]
+  },
+
+  "wirmachendruck": {
+    "short_name": "wirmachendruck",
+    "taifun_search": "wirmachendruck",
+    "aliases": [
+      "wirmachendruck",
+      "wir machen druck",
+      "WIRmachenDRUCK"
+    ]
+  },
+
+  "wolf": {
+    "short_name": "Wolf",
+    "taifun_search": "Wolf",
+    "aliases": [
+      "Wolf",
+      "WOLF"
+    ]
+  },
+
+  "wuerth": {
+    "short_name": "Würth",
+    "taifun_search": "Würth",
+    "aliases": [
+      "Würth",
+      "Wuerth",
+      "Adolf Würth GmbH & Co. KG",
+      "Adolf Wuerth GmbH & Co. KG",
+      "ADOLF WÜRTH GMBH & CO. KG"
+    ]
+  },
+
+  "wuerttembergische": {
+    "short_name": "Württembergische",
+    "taifun_search": "Württembergische",
+    "aliases": [
+      "Württembergische",
+      "Wuerttembergische"
+    ]
+  }
+}

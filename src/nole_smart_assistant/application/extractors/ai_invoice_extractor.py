@@ -3,6 +3,9 @@ from datetime import date
 from decimal import Decimal, InvalidOperation
 from typing import Any
 import logging
+from nole_smart_assistant.infrastructure.ai.invoice_ai_context_builder import (
+    InvoiceAiContextBuilder,
+)
 
 from nole_smart_assistant.domain.models.extracted_text import ExtractedText
 from nole_smart_assistant.domain.models.invoice_draft import InvoiceDraft
@@ -25,6 +28,12 @@ class AiInvoiceExtractor:
     ) -> None:
         self._client = client
         self._cache = cache
+        self._last_result_from_cache = False
+        self._context_builder = InvoiceAiContextBuilder()
+
+    @property
+    def last_result_from_cache(self) -> bool:
+        return self._last_result_from_cache
 
     def improve_draft(
         self,
@@ -100,23 +109,32 @@ class AiInvoiceExtractor:
         )
 
     def _load_or_extract_result(
-        self,
-        extracted_text: ExtractedText,
+            self,
+            extracted_text: ExtractedText,
     ) -> dict[str, Any]:
+        self._last_result_from_cache = False
+
         if self._cache is not None:
             cached_result = self._cache.get(
                 extracted_text.source_file,
             )
 
             if cached_result is not None:
+                self._last_result_from_cache = True
+
                 logger.info(
                     "AI cache hit: %s",
                     extracted_text.source_file.name,
                 )
+
                 return cached_result
 
-        raw_result = self._client.extract_invoice(
+        context = self._context_builder.build(
             extracted_text.text,
+        )
+
+        raw_result = self._client.extract_invoice(
+            context,
         )
 
         result = self._parse_result(
@@ -132,6 +150,11 @@ class AiInvoiceExtractor:
             logger.info(
                 "AI cache saved: %s",
                 extracted_text.source_file.name,
+            )
+            logger.info(
+                "OCR length: %d → AI context: %d Zeichen",
+                len(extracted_text.text),
+                len(context),
             )
 
         return result

@@ -7,6 +7,7 @@ class ExtractedText:
     text: str
     page_count: int
     source_file: Path
+    pages: tuple[str, ...] = ()
 
     def is_empty(self) -> bool:
         """Return True if no text was extracted."""

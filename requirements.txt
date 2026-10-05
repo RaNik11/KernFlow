@@ -4,3 +4,11 @@ pytest
 pyside6
 pyside6
 PySide6
+pywinauto
+pywinauto
+
+pywinauto
+uiautomation
+pygments
+pygments
+pygments
